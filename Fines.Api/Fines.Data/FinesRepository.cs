@@ -34,6 +34,14 @@ public class FinesRepository : IFinesRepository
             query = query.Where(f => fineDates.Contains(f.FineDate.Date));
         }
 
+        if (!string.IsNullOrWhiteSpace(filter.VehicleRegNo))
+        {
+            // Case-insensitive "contains", so "abc" finds "ABC123"
+            var vehicleRegNo = filter.VehicleRegNo.Trim().ToLower();
+
+            query = query.Where(f => f.Vehicle.RegistrationNumber.ToLower().Contains(vehicleRegNo));
+        }
+
         return await query.ToListAsync();
     }
 }

@@ -7,4 +7,5 @@ public class FinesFilter
 {
     public List<FineType> FineTypes { get; set; } = [];
     public List<DateOnly> FineDates { get; set; } = [];
+    public string? VehicleRegNo { get; set; }
 }

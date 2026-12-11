@@ -155,7 +155,8 @@ namespace Fines.Tests
             var filter = new FinesFilter
             {
                 FineTypes = [FineType.Speeding, FineType.Parking],
-                FineDates = [new DateOnly(2024, 1, 15)]
+                FineDates = [new DateOnly(2024, 1, 15)],
+                VehicleRegNo = "ABC"
             };
             _mockRepository.Setup(repo => repo.GetAllFinesAsync(filter))
                 .ReturnsAsync(new List<FinesEntity>());
