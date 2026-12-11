@@ -3,7 +3,7 @@ import { Fine } from "../types/fine";
 
 const API_URL = "http://localhost:5200/api";
 
-export function useFines(fineType: string) {
+export function useFines(fineTypes: string[]) {
   const [fines, setFines] = useState<Fine[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -18,9 +18,8 @@ export function useFines(fineType: string) {
 
       try {
         const params = new URLSearchParams();
-        if (fineType) {
-          params.set("fineType", fineType);
-        }
+        // Repeats the parameter for each type: fineTypes=1&fineTypes=2
+        fineTypes.forEach((fineType) => params.append("fineTypes", fineType));
 
         const response = await fetch(`${API_URL}/fines?${params}`, {
           signal: abortController.signal,
@@ -51,7 +50,7 @@ export function useFines(fineType: string) {
     fetchFines();
 
     return () => abortController.abort();
-  }, [fineType]);
+  }, [fineTypes]);
 
   return { fines, loading, error };
 }

@@ -4,7 +4,7 @@ import {
   Flex,
   Group,
   Loader,
-  NativeSelect,
+  MultiSelect,
   Paper,
   Table,
   Text,
@@ -22,16 +22,13 @@ import { useState } from "react";
 
 export default function Index() {
   const [opened, { toggle }] = useDisclosure(false);
-  const [selectedFineType, setSelectedFineType] = useState("");
-  const { fines, loading, error } = useFines(selectedFineType);
+  const [selectedFineTypes, setSelectedFineTypes] = useState<string[]>([]);
+  const { fines, loading, error } = useFines(selectedFineTypes);
 
-  const fineTypes = [
-    { value: "", label: "Any" },
-    ...Object.entries(FineTypeLabels).map(([key, label]) => ({
-      value: key,
-      label,
-    })),
-  ];
+  const fineTypes = Object.entries(FineTypeLabels).map(([key, label]) => ({
+    value: key,
+    label,
+  }));
 
   const rows = fines.map((fine) => (
     <Table.Tr key={fine.id}>
@@ -58,14 +55,14 @@ export default function Index() {
       <Collapse expanded={opened}>
         <Paper shadow="xs" px="xl" py="md" mb="md">
           <Flex direction="row" gap="md">
-            <NativeSelect
+            <MultiSelect
               flex="0 1 20rem"
               data={fineTypes}
-              value={selectedFineType}
-              onChange={(event) =>
-                setSelectedFineType(event.currentTarget.value)
-              }
+              value={selectedFineTypes}
+              onChange={setSelectedFineTypes}
               label="Fine Type"
+              placeholder={selectedFineTypes.length === 0 ? "Any" : undefined}
+              clearable
             />
           </Flex>
         </Paper>
