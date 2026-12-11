@@ -43,7 +43,7 @@ export default function Index() {
   const rows = fines.map((fine) => (
     <Table.Tr key={fine.id}>
       <Table.Td>{fine.fineNo}</Table.Td>
-      <Table.Td>{fine.fineDate.toLocaleDateString()}</Table.Td>
+      <Table.Td>{fine.fineDate.toLocaleDateString("en-GB")}</Table.Td>
       <Table.Td>{FineTypeLabels[fine.fineType]}</Table.Td>
       <Table.Td>{fine.vehicleRegNo}</Table.Td>
       <Table.Td>{fine.vehicleDriverName}</Table.Td>
