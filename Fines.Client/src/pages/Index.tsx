@@ -22,9 +22,8 @@ import { useState } from "react";
 
 export default function Index() {
   const [opened, { toggle }] = useDisclosure(false);
-  const { fines, loading, error } = useFines();
-
   const [selectedFineType, setSelectedFineType] = useState("");
+  const { fines, loading, error } = useFines(selectedFineType);
 
   const fineTypes = [
     { value: "", label: "Any" },
