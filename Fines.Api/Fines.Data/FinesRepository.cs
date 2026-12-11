@@ -1,4 +1,5 @@
-﻿using Fines.Data.Models;
+﻿using Fines.Core.Dtos;
+using Fines.Data.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Fines.Data;
@@ -12,11 +13,17 @@ public class FinesRepository : IFinesRepository
         _context = context;
     }
 
-    public async Task<IEnumerable<FinesEntity>> GetAllFinesAsync()
+    public async Task<IEnumerable<FinesEntity>> GetAllFinesAsync(FinesFilter filter)
     {
-        return await _context.Fines
+        IQueryable<FinesEntity> query = _context.Fines
             .Include(f => f.Vehicle)
-            .Include(f => f.Customer)
-            .ToListAsync();
+            .Include(f => f.Customer);
+
+        if (filter.FineType.HasValue)
+        {
+            query = query.Where(f => f.FineType == filter.FineType.Value);
+        }
+
+        return await query.ToListAsync();
     }
 }
