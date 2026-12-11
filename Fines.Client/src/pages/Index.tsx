@@ -9,6 +9,7 @@ import {
   Table,
   Text,
 } from "@mantine/core";
+import { DatePickerInput } from "@mantine/dates";
 import { useDisclosure } from "@mantine/hooks";
 import { useFines } from "../hooks/useFines";
 import { FineTypeLabels } from "../enum/fineType";
@@ -23,7 +24,11 @@ import { useState } from "react";
 export default function Index() {
   const [opened, { toggle }] = useDisclosure(false);
   const [selectedFineTypes, setSelectedFineTypes] = useState<string[]>([]);
-  const { fines, loading, error } = useFines(selectedFineTypes);
+  const [selectedFineDates, setSelectedFineDates] = useState<string[]>([]);
+  const { fines, loading, error } = useFines(
+    selectedFineTypes,
+    selectedFineDates
+  );
 
   const fineTypes = Object.entries(FineTypeLabels).map(([key, label]) => ({
     value: key,
@@ -62,6 +67,16 @@ export default function Index() {
               onChange={setSelectedFineTypes}
               label="Fine Type"
               placeholder={selectedFineTypes.length === 0 ? "Any" : undefined}
+              clearable
+            />
+            <DatePickerInput
+              type="multiple"
+              flex="0 1 20rem"
+              value={selectedFineDates}
+              onChange={setSelectedFineDates}
+              label="Fine Date"
+              placeholder="Any"
+              valueFormat="DD/MM/YYYY"
               clearable
             />
           </Flex>

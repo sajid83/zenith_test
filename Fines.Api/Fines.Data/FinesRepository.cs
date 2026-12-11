@@ -24,6 +24,16 @@ public class FinesRepository : IFinesRepository
             query = query.Where(f => filter.FineTypes.Contains(f.FineType));
         }
 
+        if (filter.FineDates.Count > 0)
+        {
+            // Compare the date part only, so a fine issued at any time on a chosen day matches
+            var fineDates = filter.FineDates
+                .Select(d => d.ToDateTime(TimeOnly.MinValue))
+                .ToList();
+
+            query = query.Where(f => fineDates.Contains(f.FineDate.Date));
+        }
+
         return await query.ToListAsync();
     }
 }
