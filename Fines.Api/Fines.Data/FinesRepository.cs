@@ -16,6 +16,7 @@ public class FinesRepository : IFinesRepository
     public async Task<IEnumerable<FinesEntity>> GetAllFinesAsync(FinesFilter filter)
     {
         IQueryable<FinesEntity> query = _context.Fines
+            .AsNoTracking()
             .Include(f => f.Vehicle)
             .Include(f => f.Customer);
 
