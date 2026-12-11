@@ -19,9 +19,9 @@ public class FinesRepository : IFinesRepository
             .Include(f => f.Vehicle)
             .Include(f => f.Customer);
 
-        if (filter.FineType.HasValue)
+        if (filter.FineTypes.Count > 0)
         {
-            query = query.Where(f => f.FineType == filter.FineType.Value);
+            query = query.Where(f => filter.FineTypes.Contains(f.FineType));
         }
 
         return await query.ToListAsync();

@@ -152,7 +152,7 @@ namespace Fines.Tests
         public async Task GetFinesAsync_WithFineType_PassesFilterToRepository()
         {
             // Arrange
-            var filter = new FinesFilter { FineType = FineType.Speeding };
+            var filter = new FinesFilter { FineTypes = [FineType.Speeding, FineType.Parking] };
             _mockRepository.Setup(repo => repo.GetAllFinesAsync(filter))
                 .ReturnsAsync(new List<FinesEntity>());
 
