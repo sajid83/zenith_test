@@ -149,7 +149,7 @@ namespace Fines.Tests
         }
 
         [Fact]
-        public async Task GetFinesAsync_WithFineType_PassesFilterToRepository()
+        public async Task GetFinesAsync_WithFilters_PassesFilterToRepository()
         {
             // Arrange
             var filter = new FinesFilter
