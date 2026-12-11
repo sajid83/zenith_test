@@ -8,9 +8,10 @@ import {
   Paper,
   Table,
   Text,
+  TextInput,
 } from "@mantine/core";
 import { DatePickerInput } from "@mantine/dates";
-import { useDisclosure } from "@mantine/hooks";
+import { useDebouncedValue, useDisclosure } from "@mantine/hooks";
 import { useFines } from "../hooks/useFines";
 import { FineTypeLabels } from "../enum/fineType";
 import {
@@ -25,9 +26,13 @@ export default function Index() {
   const [opened, { toggle }] = useDisclosure(false);
   const [selectedFineTypes, setSelectedFineTypes] = useState<string[]>([]);
   const [selectedFineDates, setSelectedFineDates] = useState<string[]>([]);
+  const [vehicleRegNo, setVehicleRegNo] = useState("");
+  // Waits until typing pauses, so we don't call the API on every keystroke
+  const [debouncedVehicleRegNo] = useDebouncedValue(vehicleRegNo, 300);
   const { fines, loading, error } = useFines(
     selectedFineTypes,
-    selectedFineDates
+    selectedFineDates,
+    debouncedVehicleRegNo
   );
 
   const fineTypes = Object.entries(FineTypeLabels).map(([key, label]) => ({
@@ -59,7 +64,7 @@ export default function Index() {
       </Button>
       <Collapse expanded={opened}>
         <Paper shadow="xs" px="xl" py="md" mb="md">
-          <Flex direction="row" gap="md">
+          <Flex direction="row" wrap="wrap" gap="md">
             <MultiSelect
               flex="0 1 20rem"
               data={fineTypes}
@@ -78,6 +83,13 @@ export default function Index() {
               placeholder="Any"
               valueFormat="DD/MM/YYYY"
               clearable
+            />
+            <TextInput
+              flex="0 1 20rem"
+              value={vehicleRegNo}
+              onChange={(event) => setVehicleRegNo(event.currentTarget.value)}
+              label="Vehicle Registration"
+              placeholder="Any"
             />
           </Flex>
         </Paper>

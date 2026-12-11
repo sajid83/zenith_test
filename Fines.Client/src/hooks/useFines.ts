@@ -3,7 +3,11 @@ import { Fine } from "../types/fine";
 
 const API_URL = "http://localhost:5200/api";
 
-export function useFines(fineTypes: string[], fineDates: string[]) {
+export function useFines(
+  fineTypes: string[],
+  fineDates: string[],
+  vehicleRegNo: string
+) {
   const [fines, setFines] = useState<Fine[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -22,6 +26,10 @@ export function useFines(fineTypes: string[], fineDates: string[]) {
         fineTypes.forEach((fineType) => params.append("fineTypes", fineType));
         // Dates are sent as YYYY-MM-DD: fineDates=2026-12-08&fineDates=2026-12-09
         fineDates.forEach((fineDate) => params.append("fineDates", fineDate));
+        // A single free-text value: vehicleRegNo=ABC
+        if (vehicleRegNo.trim()) {
+          params.set("vehicleRegNo", vehicleRegNo.trim());
+        }
 
         const response = await fetch(`${API_URL}/fines?${params}`, {
           signal: abortController.signal,
@@ -52,7 +60,7 @@ export function useFines(fineTypes: string[], fineDates: string[]) {
     fetchFines();
 
     return () => abortController.abort();
-  }, [fineTypes, fineDates]);
+  }, [fineTypes, fineDates, vehicleRegNo]);
 
   return { fines, loading, error };
 }
